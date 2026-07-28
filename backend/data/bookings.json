@@ -1,0 +1,54 @@
+[
+  {
+    "_id": "ltwxvexou",
+    "createdAt": "2026-07-27T19:30:19.157Z",
+    "updatedAt": "2026-07-27T19:30:19.157Z",
+    "userId": "0tbvfcxzk",
+    "serviceId": "f8047dx7u",
+    "date": "2026-08-15",
+    "timeSlot": "10:00 AM - 11:00 AM",
+    "paymentMethod": "card",
+    "paymentStatus": "paid",
+    "totalAmount": 75,
+    "status": "confirmed"
+  },
+  {
+    "_id": "o9vpmkocm",
+    "createdAt": "2026-07-27T19:48:40.954Z",
+    "updatedAt": "2026-07-27T19:50:31.146Z",
+    "userId": "lttlhfvqq",
+    "serviceId": "g2ftlrmiv",
+    "date": "2026-07-28",
+    "timeSlot": "09:00 AM - 10:00 AM",
+    "paymentMethod": "card",
+    "paymentStatus": "paid",
+    "totalAmount": 30,
+    "status": "cancelled"
+  },
+  {
+    "_id": "pe5wwy3l8",
+    "createdAt": "2026-07-27T19:51:21.026Z",
+    "updatedAt": "2026-07-27T19:51:21.026Z",
+    "userId": "r14qva6j5",
+    "serviceId": "vebeie668",
+    "date": "2026-07-28",
+    "timeSlot": "09:00 AM - 10:00 AM",
+    "paymentMethod": "counter",
+    "paymentStatus": "pending",
+    "totalAmount": 40,
+    "status": "confirmed"
+  },
+  {
+    "_id": "pa74vq867",
+    "createdAt": "2026-07-28T15:36:28.871Z",
+    "updatedAt": "2026-07-28T15:36:28.871Z",
+    "userId": "lttlhfvqq",
+    "serviceId": "1yf7wgsn8",
+    "date": "2026-07-28",
+    "timeSlot": "09:00 AM - 10:00 AM",
+    "paymentMethod": "counter",
+    "paymentStatus": "pending",
+    "totalAmount": 80,
+    "status": "confirmed"
+  }
+]

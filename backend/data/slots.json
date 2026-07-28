@@ -1,0 +1,46 @@
+[
+  {
+    "_id": "shh0rb4vx",
+    "createdAt": "2026-07-27T19:30:19.130Z",
+    "updatedAt": "2026-07-27T19:30:19.160Z",
+    "serviceId": "f8047dx7u",
+    "date": "2026-08-15",
+    "timeSlot": "10:00 AM - 11:00 AM",
+    "status": "booked",
+    "lockedBy": null,
+    "lockedUntil": null
+  },
+  {
+    "_id": "2ko2rphh7",
+    "createdAt": "2026-07-27T19:47:27.245Z",
+    "updatedAt": "2026-07-27T19:50:31.150Z",
+    "serviceId": "g2ftlrmiv",
+    "date": "2026-07-28",
+    "timeSlot": "09:00 AM - 10:00 AM",
+    "status": "available",
+    "lockedBy": null,
+    "lockedUntil": null
+  },
+  {
+    "_id": "02ccq121g",
+    "createdAt": "2026-07-27T19:51:08.283Z",
+    "updatedAt": "2026-07-27T19:51:21.027Z",
+    "serviceId": "vebeie668",
+    "date": "2026-07-28",
+    "timeSlot": "09:00 AM - 10:00 AM",
+    "status": "booked",
+    "lockedBy": null,
+    "lockedUntil": null
+  },
+  {
+    "_id": "wwlabovmg",
+    "createdAt": "2026-07-28T15:36:11.882Z",
+    "updatedAt": "2026-07-28T15:36:28.876Z",
+    "serviceId": "1yf7wgsn8",
+    "date": "2026-07-28",
+    "timeSlot": "09:00 AM - 10:00 AM",
+    "status": "booked",
+    "lockedBy": null,
+    "lockedUntil": null
+  }
+]

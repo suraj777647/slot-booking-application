@@ -1,0 +1,52 @@
+[
+  {
+    "_id": "r14qva6j5",
+    "createdAt": "2026-07-27T19:29:54.042Z",
+    "updatedAt": "2026-07-27T19:29:54.042Z",
+    "name": "KineticAge Admin",
+    "email": "admin@kineticage.com",
+    "password": "$2a$10$zypJ5xrhNTGOjBWlZWQ4f.kOVdJWEGv8j8qgeAthhshxpCsrDhxiW",
+    "phone": "1-800-KINETIC",
+    "role": "admin"
+  },
+  {
+    "_id": "bf2iqf43f",
+    "createdAt": "2026-07-27T19:29:54.174Z",
+    "updatedAt": "2026-07-27T19:29:54.174Z",
+    "name": "Arthur Pendelton",
+    "email": "senior@gmail.com",
+    "password": "$2a$10$TAfcLhi2uAneQ7kIjy1h9eNzd.LbvkNqDvrdv56jKKxfN0H1u.30.",
+    "phone": "555-0199",
+    "role": "customer"
+  },
+  {
+    "_id": "0tbvfcxzk",
+    "createdAt": "2026-07-27T19:30:18.927Z",
+    "updatedAt": "2026-07-27T19:30:18.929Z",
+    "name": "User A Test",
+    "email": "usera_1785180618526@test.com",
+    "password": "$2a$10$11Nxj5xI8Tl8X8cW9Y1poe4qWYcds6oS0L7kqIorg76/jEys7fYVu",
+    "phone": "123-456",
+    "role": "customer"
+  },
+  {
+    "_id": "7kzdnjsrd",
+    "createdAt": "2026-07-27T19:30:19.094Z",
+    "updatedAt": "2026-07-27T19:30:19.094Z",
+    "name": "User B Test",
+    "email": "userb_1785180618955@test.com",
+    "password": "$2a$10$UKzWLDfXzveKtglgirDSV.pYDF7UJE5T9oKJVO7q4HeZaxBZpSeTa",
+    "phone": "654-321",
+    "role": "customer"
+  },
+  {
+    "_id": "lttlhfvqq",
+    "createdAt": "2026-07-27T19:46:39.936Z",
+    "updatedAt": "2026-07-27T19:46:39.936Z",
+    "name": "suraj",
+    "email": "rhaul@gmail.com",
+    "password": "$2a$10$kUGB2ZxpSapXxnVAgFxz8u48adLvnbSQF93OGUgtdyajgZZZRU4/i",
+    "phone": "",
+    "role": "customer"
+  }
+]
