@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Search, Clock, ShieldAlert, Award, Star, ArrowRight, Heart } from 'lucide-react';
+import { API_BASE_URL } from '../config';
 
 const Home = () => {
   const [services, setServices] = useState([]);
@@ -14,7 +15,7 @@ const Home = () => {
   useEffect(() => {
     const fetchServices = async () => {
       try {
-        const response = await fetch('https://slot-booking-aplication.onrender.com/api/services');
+        const response = await fetch(`${API_BASE_URL}/services`);
         if (!response.ok) {
           throw new Error('Could not fetch services data');
         }

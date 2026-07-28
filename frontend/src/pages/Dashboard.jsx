@@ -5,6 +5,7 @@ import {
   Calendar, Clock, DollarSign, RefreshCw, XCircle, Shield,
   TrendingUp, Users, Clipboard, PlusCircle, AlertCircle, Heart, User, CheckCircle2, ChevronLeft, ChevronRight
 } from 'lucide-react';
+import { API_BASE_URL } from '../config';
 
 const Dashboard = () => {
   const { user, token, isAdmin } = useAuth();
@@ -71,7 +72,7 @@ const Dashboard = () => {
     setLoadingBookings(true);
     setBookingsError(null);
     try {
-      const response = await fetch('https://slot-booking-aplication.onrender.com/api/bookings/my-bookings', {
+      const response = await fetch(`${API_BASE_URL}/bookings/my-bookings`, {
         headers: {
           'Authorization': `Bearer ${token}`
         }
@@ -93,7 +94,7 @@ const Dashboard = () => {
     setAdminLoading(true);
     try {
       // Fetch stats
-      const statsRes = await fetch('https://slot-booking-aplication.onrender.com/api/admin/dashboard-stats', {
+      const statsRes = await fetch(`${API_BASE_URL}/admin/dashboard-stats`, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       if (statsRes.ok) {
@@ -102,7 +103,7 @@ const Dashboard = () => {
       }
 
       // Fetch bookings list
-      const bookingsRes = await fetch('https://slot-booking-aplication.onrender.com/api/admin/bookings', {
+      const bookingsRes = await fetch(`${API_BASE_URL}/admin/bookings`, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       if (bookingsRes.ok) {
@@ -124,7 +125,7 @@ const Dashboard = () => {
       setRescheduleError('');
       try {
         const response = await fetch(
-          `https://slot-booking-aplication.onrender.com/api/slots?serviceId=${reschedulingBooking.serviceId}&date=${rescheduleDate}`
+          `${API_BASE_URL}/slots?serviceId=${reschedulingBooking.serviceId}&date=${rescheduleDate}`
         );
         if (!response.ok) {
           throw new Error('Failed to load slots');
@@ -148,7 +149,7 @@ const Dashboard = () => {
     }
 
     try {
-      const response = await fetch(`https://slot-booking-aplication.onrender.com/api/bookings/${bookingId}/cancel`, {
+      const response = await fetch(`${API_BASE_URL}/bookings/${bookingId}/cancel`, {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${token}`
@@ -177,7 +178,7 @@ const Dashboard = () => {
     setRescheduleSlotsLoading(true);
     setRescheduleError('');
     try {
-      const response = await fetch(`https://slot-booking-aplication.onrender.com/api/bookings/${reschedulingBooking._id}/reschedule`, {
+      const response = await fetch(`${API_BASE_URL}/bookings/${reschedulingBooking._id}/reschedule`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -213,7 +214,7 @@ const Dashboard = () => {
     e.preventDefault();
     setServiceSuccess('');
     try {
-      const response = await fetch('https://slot-booking-aplication.onrender.com/api/services', {
+      const response = await fetch(`${API_BASE_URL}/services`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

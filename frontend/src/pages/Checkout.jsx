@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useLocation, useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { Clock, CreditCard, ShieldCheck, Clipboard, AlertCircle, Calendar, ArrowLeft, Landmark } from 'lucide-react';
+import { API_BASE_URL } from '../config';
 
 const Checkout = () => {
   const location = useLocation();
@@ -52,7 +53,7 @@ const Checkout = () => {
     setLoading(true);
     setError(null);
     try {
-      const response = await fetch('https://slot-booking-aplication.onrender.com/api/slots/lock', {
+      const response = await fetch(`${API_BASE_URL}/slots/lock`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -88,7 +89,7 @@ const Checkout = () => {
   // Release the lock if they back out
   const releaseSlotLock = async () => {
     try {
-      await fetch('https://slot-booking-aplication.onrender.com/api/slots/release', {
+      await fetch(`${API_BASE_URL}/slots/release`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -159,7 +160,7 @@ const Checkout = () => {
     setError(null);
 
     try {
-      const response = await fetch('https://slot-booking-aplication.onrender.com/api/bookings', {
+      const response = await fetch(`${API_BASE_URL}/bookings`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { Calendar, Clock, DollarSign, ChevronLeft, ChevronRight, AlertCircle, Sparkles } from 'lucide-react';
+import { API_BASE_URL } from '../config';
 
 const ServiceDetail = () => {
   const { id } = useParams();
@@ -45,7 +46,7 @@ const ServiceDetail = () => {
   useEffect(() => {
     const fetchService = async () => {
       try {
-        const response = await fetch(`https://slot-booking-aplication.onrender.com/api/services/${id}`);
+        const response = await fetch(`${API_BASE_URL}/services/${id}`);
         if (!response.ok) {
           throw new Error('Service not found or failed to fetch details');
         }
@@ -66,7 +67,7 @@ const ServiceDetail = () => {
       setSlotsLoading(true);
       setBookingError(null);
       try {
-        const response = await fetch(`https://slot-booking-aplication.onrender.com/api/slots?serviceId=${id}&date=${selectedDate}`);
+        const response = await fetch(`${API_BASE_URL}/slots?serviceId=${id}&date=${selectedDate}`);
         if (!response.ok) {
           throw new Error('Failed to load slots');
         }
