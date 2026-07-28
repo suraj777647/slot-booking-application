@@ -10,7 +10,7 @@ const Checkout = () => {
 
   // Retrieve routing states
   const bookingState = location.state;
-  
+
   const [lockedUntil, setLockedUntil] = useState(null);
   const [timeLeft, setTimeLeft] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -19,7 +19,7 @@ const Checkout = () => {
 
   // Form selections
   const [paymentMethod, setPaymentMethod] = useState('card'); // card, insurance, counter
-  
+
   // Card Form
   const [cardName, setCardName] = useState('');
   const [cardNumber, setCardNumber] = useState('');
@@ -52,7 +52,7 @@ const Checkout = () => {
     setLoading(true);
     setError(null);
     try {
-      const response = await fetch('http://localhost:5000/api/slots/lock', {
+      const response = await fetch('https://slot-booking-aplication.onrender.com/api/slots/lock', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -72,7 +72,7 @@ const Checkout = () => {
       }
 
       setLockedUntil(data.lockedUntil);
-      
+
       // Calculate initial timer value
       const targetTime = new Date(data.lockedUntil).getTime();
       const initialDiff = Math.max(0, Math.floor((targetTime - Date.now()) / 1000));
@@ -88,7 +88,7 @@ const Checkout = () => {
   // Release the lock if they back out
   const releaseSlotLock = async () => {
     try {
-      await fetch('http://localhost:5000/api/slots/release', {
+      await fetch('https://slot-booking-aplication.onrender.com/api/slots/release', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -159,7 +159,7 @@ const Checkout = () => {
     setError(null);
 
     try {
-      const response = await fetch('http://localhost:5000/api/bookings', {
+      const response = await fetch('https://slot-booking-aplication.onrender.com/api/bookings', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -209,9 +209,9 @@ const Checkout = () => {
 
   return (
     <div className="container" style={{ padding: '40px 0' }}>
-      <Link 
-        to={`/service/${bookingState?.serviceId}`} 
-        className="btn btn-secondary" 
+      <Link
+        to={`/service/${bookingState?.serviceId}`}
+        className="btn btn-secondary"
         style={{ padding: '8px 16px', minHeight: '36px', fontSize: '14px', marginBottom: '24px' }}
       >
         <ArrowLeft size={16} />
@@ -237,9 +237,9 @@ const Checkout = () => {
           <div>
             <strong>Booking Notice: </strong> {error}
             {timeLeft === 0 && (
-              <button 
-                onClick={() => navigate(`/service/${bookingState.serviceId}`)} 
-                className="btn btn-primary" 
+              <button
+                onClick={() => navigate(`/service/${bookingState.serviceId}`)}
+                className="btn btn-primary"
                 style={{ display: 'block', marginTop: '12px', padding: '8px 16px', minHeight: '36px', fontSize: '13px' }}
               >
                 Go back to select new slot
@@ -309,7 +309,7 @@ const Checkout = () => {
             {paymentMethod === 'card' && (
               <div style={{ padding: '20px', border: '1px solid var(--border-color)', borderRadius: '12px', backgroundColor: 'var(--bg-primary)' }}>
                 <h3 style={{ fontSize: '15px', marginBottom: '16px' }}>Cardholder Information</h3>
-                
+
                 <div className="form-group">
                   <label className="form-label" htmlFor="card-name">Cardholder Name *</label>
                   <input
@@ -371,7 +371,7 @@ const Checkout = () => {
                 <p style={{ fontSize: '13px', color: 'var(--text-secondary)', marginBottom: '16px' }}>
                   KineticAge accepts Medicare, Medicaid, and major health insurances. We will process your booking claim and mail the report.
                 </p>
-                
+
                 <div className="form-group">
                   <label className="form-label" htmlFor="insurance-provider">Insurance Provider Name *</label>
                   <input
@@ -404,7 +404,7 @@ const Checkout = () => {
               <div style={{ padding: '20px', border: '1px solid var(--border-color)', borderRadius: '12px', backgroundColor: 'var(--bg-primary)', display: 'flex', gap: '12px', alignItems: 'center' }}>
                 <Clipboard size={32} style={{ color: 'var(--color-primary)' }} />
                 <div style={{ fontSize: '14px' }}>
-                  <strong>Pay at the Clinic Counter:</strong> No online payment is requested right now. 
+                  <strong>Pay at the Clinic Counter:</strong> No online payment is requested right now.
                   You can pay with Cash, Check, or Card upon arrival at the wellness desk.
                 </div>
               </div>
@@ -463,7 +463,7 @@ const Checkout = () => {
             >
               <span>{confirming ? 'Securing Booking...' : 'Confirm My Booking'}</span>
             </button>
-            
+
             <div style={{ fontSize: '12px', color: 'var(--text-muted)', textAlign: 'center', marginTop: '12px' }}>
               By clicking confirm, you agree to our 24-hour cancellation policy.
             </div>

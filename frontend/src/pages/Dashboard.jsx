@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { useNavigate } from 'react-router-dom';
-import { 
-  Calendar, Clock, DollarSign, RefreshCw, XCircle, Shield, 
+import {
+  Calendar, Clock, DollarSign, RefreshCw, XCircle, Shield,
   TrendingUp, Users, Clipboard, PlusCircle, AlertCircle, Heart, User, CheckCircle2, ChevronLeft, ChevronRight
 } from 'lucide-react';
 
@@ -14,7 +14,7 @@ const Dashboard = () => {
   const [myBookings, setMyBookings] = useState([]);
   const [loadingBookings, setLoadingBookings] = useState(true);
   const [bookingsError, setBookingsError] = useState(null);
-  
+
   // Reschedule Modal State
   const [reschedulingBooking, setReschedulingBooking] = useState(null);
   const [rescheduleDate, setRescheduleDate] = useState('');
@@ -71,7 +71,7 @@ const Dashboard = () => {
     setLoadingBookings(true);
     setBookingsError(null);
     try {
-      const response = await fetch('http://localhost:5000/api/bookings/my-bookings', {
+      const response = await fetch('https://slot-booking-aplication.onrender.com/api/bookings/my-bookings', {
         headers: {
           'Authorization': `Bearer ${token}`
         }
@@ -93,7 +93,7 @@ const Dashboard = () => {
     setAdminLoading(true);
     try {
       // Fetch stats
-      const statsRes = await fetch('http://localhost:5000/api/admin/dashboard-stats', {
+      const statsRes = await fetch('https://slot-booking-aplication.onrender.com/api/admin/dashboard-stats', {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       if (statsRes.ok) {
@@ -102,7 +102,7 @@ const Dashboard = () => {
       }
 
       // Fetch bookings list
-      const bookingsRes = await fetch('http://localhost:5000/api/admin/bookings', {
+      const bookingsRes = await fetch('https://slot-booking-aplication.onrender.com/api/admin/bookings', {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       if (bookingsRes.ok) {
@@ -124,7 +124,7 @@ const Dashboard = () => {
       setRescheduleError('');
       try {
         const response = await fetch(
-          `http://localhost:5000/api/slots?serviceId=${reschedulingBooking.serviceId}&date=${rescheduleDate}`
+          `https://slot-booking-aplication.onrender.com/api/slots?serviceId=${reschedulingBooking.serviceId}&date=${rescheduleDate}`
         );
         if (!response.ok) {
           throw new Error('Failed to load slots');
@@ -148,13 +148,13 @@ const Dashboard = () => {
     }
 
     try {
-      const response = await fetch(`http://localhost:5000/api/bookings/${bookingId}/cancel`, {
+      const response = await fetch(`https://slot-booking-aplication.onrender.com/api/bookings/${bookingId}/cancel`, {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${token}`
         }
       });
-      
+
       if (!response.ok) {
         const data = await response.json();
         throw new Error(data.message || 'Cancellation failed.');
@@ -177,7 +177,7 @@ const Dashboard = () => {
     setRescheduleSlotsLoading(true);
     setRescheduleError('');
     try {
-      const response = await fetch(`http://localhost:5000/api/bookings/${reschedulingBooking._id}/reschedule`, {
+      const response = await fetch(`https://slot-booking-aplication.onrender.com/api/bookings/${reschedulingBooking._id}/reschedule`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -213,7 +213,7 @@ const Dashboard = () => {
     e.preventDefault();
     setServiceSuccess('');
     try {
-      const response = await fetch('http://localhost:5000/api/services', {
+      const response = await fetch('https://slot-booking-aplication.onrender.com/api/services', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -241,7 +241,7 @@ const Dashboard = () => {
       setNewPrice('');
       setNewDescription('');
       setNewImageUrl('');
-      
+
       // Reload admin data
       fetchAdminData();
     } catch (err) {
@@ -264,41 +264,41 @@ const Dashboard = () => {
         {/* Left Navigation Menu Sidebar */}
         <aside className="dashboard-sidebar" aria-label="Dashboard Sidebar">
           <nav className="sidebar-menu">
-            <button 
+            <button
               className={`sidebar-item ${activeTab === 'bookings' ? 'active' : ''}`}
               onClick={() => setActiveTab('bookings')}
             >
               <Calendar size={18} />
               <span>Upcoming Sessions</span>
             </button>
-            <button 
+            <button
               className={`sidebar-item ${activeTab === 'history' ? 'active' : ''}`}
               onClick={() => setActiveTab('history')}
             >
               <XCircle size={18} style={{ color: 'var(--color-accent)' }} />
               <span>Cancelled History</span>
             </button>
-            
+
             {isAdmin && (
               <div style={{ marginTop: '24px', borderTop: '1px solid var(--border-color)', paddingTop: '16px' }}>
                 <span style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '1px', color: 'var(--text-muted)', marginBottom: '12px', paddingLeft: '16px', fontWeight: 800 }}>
                   <Shield size={14} /> Clinic Admin Desk
                 </span>
-                <button 
+                <button
                   className={`sidebar-item ${activeTab === 'admin-stats' ? 'active' : ''}`}
                   onClick={() => setActiveTab('admin-stats')}
                 >
                   <TrendingUp size={18} />
                   <span>Clinic Stats</span>
                 </button>
-                <button 
+                <button
                   className={`sidebar-item ${activeTab === 'admin-bookings' ? 'active' : ''}`}
                   onClick={() => setActiveTab('admin-bookings')}
                 >
                   <Clipboard size={18} />
                   <span>Global Bookings</span>
                 </button>
-                <button 
+                <button
                   className={`sidebar-item ${activeTab === 'admin-services' ? 'active' : ''}`}
                   onClick={() => setActiveTab('admin-services')}
                 >
@@ -312,7 +312,7 @@ const Dashboard = () => {
 
         {/* Right Tab Content Window */}
         <main className="dashboard-content" role="region" aria-label="Dashboard Panels">
-          
+
           {/* upcoming sessions view */}
           {activeTab === 'bookings' && (
             <div>
@@ -338,17 +338,17 @@ const Dashboard = () => {
                   {upcomingBookings.map((b) => (
                     <article key={b._id} className="booking-card">
                       <div className="booking-info">
-                        <img 
-                          className="booking-img" 
-                          src={b.serviceImage || 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&q=80&w=400'} 
-                          alt={b.serviceTitle} 
+                        <img
+                          className="booking-img"
+                          src={b.serviceImage || 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&q=80&w=400'}
+                          alt={b.serviceTitle}
                         />
                         <div>
                           <span className="booking-status-tag confirmed" style={{ marginBottom: '6px' }}>
                             Active Hold
                           </span>
                           <h3 style={{ fontSize: '18px', margin: '4px 0' }}>{b.serviceTitle}</h3>
-                          
+
                           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '16px', fontSize: '13px', color: 'var(--text-secondary)', marginTop: '6px' }}>
                             <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
                               <Calendar size={14} /> {new Date(b.date).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' })}
@@ -364,22 +364,22 @@ const Dashboard = () => {
                       </div>
 
                       <div style={{ display: 'flex', gap: '10px' }}>
-                        <button 
+                        <button
                           onClick={() => {
                             setReschedulingBooking(b);
                             setRescheduleDate(b.date);
                             setSelectedRescheduleSlot('');
-                          }} 
-                          className="btn btn-secondary" 
+                          }}
+                          className="btn btn-secondary"
                           style={{ padding: '8px 16px', minHeight: '40px', fontSize: '13px', display: 'flex', gap: '6px' }}
                           aria-label={`Reschedule ${b.serviceTitle}`}
                         >
                           <RefreshCw size={14} />
                           <span>Reschedule</span>
                         </button>
-                        <button 
-                          onClick={() => handleCancelBooking(b._id)} 
-                          className="btn btn-secondary" 
+                        <button
+                          onClick={() => handleCancelBooking(b._id)}
+                          className="btn btn-secondary"
                           style={{ padding: '8px 16px', minHeight: '40px', fontSize: '13px', borderColor: '#b91c1c', color: '#b91c1c' }}
                           aria-label={`Cancel ${b.serviceTitle}`}
                         >
@@ -466,7 +466,7 @@ const Dashboard = () => {
                   <div style={{ backgroundColor: 'var(--bg-primary)', padding: '24px', borderRadius: '12px', border: '1px solid var(--border-color)', marginTop: '24px' }}>
                     <h3 style={{ fontSize: '16px', marginBottom: '8px' }}>Double Booking Control Lock Engine</h3>
                     <p style={{ fontSize: '14px', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
-                      Our server currently enforces database-level integrity using unique indices. Temporary locks are stored on 
+                      Our server currently enforces database-level integrity using unique indices. Temporary locks are stored on
                       `BookingSlots` table and cleaned automatically by a background worker every 10 seconds.
                     </p>
                   </div>
@@ -663,8 +663,8 @@ const Dashboard = () => {
               <h2 id="modal-title" style={{ fontSize: '18px', color: 'var(--color-primary)' }}>
                 Reschedule Session
               </h2>
-              <button 
-                onClick={() => setReschedulingBooking(null)} 
+              <button
+                onClick={() => setReschedulingBooking(null)}
                 className="modal-close-btn"
                 aria-label="Close modal"
               >
@@ -673,7 +673,7 @@ const Dashboard = () => {
             </div>
 
             <p style={{ fontSize: '13px', color: 'var(--text-secondary)', marginBottom: '16px' }}>
-              Select a new date and time slot for <strong>{reschedulingBooking.serviceTitle}</strong>. 
+              Select a new date and time slot for <strong>{reschedulingBooking.serviceTitle}</strong>.
               The original slot will only be released once rescheduling is completed.
             </p>
 
@@ -728,7 +728,7 @@ const Dashboard = () => {
             {/* Time Slot Select */}
             <div className="form-group" style={{ marginBottom: '24px' }}>
               <label className="form-label">2. Select Time Slot</label>
-              
+
               {rescheduleSlotsLoading ? (
                 <div style={{ textAlign: 'center', padding: '16px', fontSize: '13px' }}>Loading times...</div>
               ) : (
@@ -770,18 +770,18 @@ const Dashboard = () => {
             </div>
 
             <div className="modal-footer">
-              <button 
-                type="button" 
-                onClick={() => setReschedulingBooking(null)} 
+              <button
+                type="button"
+                onClick={() => setReschedulingBooking(null)}
                 className="btn btn-secondary"
                 style={{ padding: '8px 16px', minHeight: '40px', fontSize: '13px' }}
                 disabled={rescheduleSlotsLoading}
               >
                 Cancel
               </button>
-              <button 
-                type="button" 
-                onClick={handleRescheduleSubmit} 
+              <button
+                type="button"
+                onClick={handleRescheduleSubmit}
                 className="btn btn-primary"
                 style={{ padding: '8px 16px', minHeight: '40px', fontSize: '13px' }}
                 disabled={!selectedRescheduleSlot || rescheduleSlotsLoading}

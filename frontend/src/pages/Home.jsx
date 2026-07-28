@@ -14,7 +14,7 @@ const Home = () => {
   useEffect(() => {
     const fetchServices = async () => {
       try {
-        const response = await fetch('http://localhost:5000/api/services');
+        const response = await fetch('https://slot-booking-aplication.onrender.com/api/services');
         if (!response.ok) {
           throw new Error('Could not fetch services data');
         }
@@ -44,13 +44,13 @@ const Home = () => {
 
   // Filter services by search text and category card selection
   const filteredServices = services.filter(service => {
-    const matchesSearch = 
+    const matchesSearch =
       service.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
       service.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
       service.category.toLowerCase().includes(searchQuery.toLowerCase());
-      
+
     const matchesCategory = selectedCategory === 'All' || service.category === selectedCategory;
-    
+
     return matchesSearch && matchesCategory;
   });
 
@@ -73,11 +73,11 @@ const Home = () => {
           <span className="hero-subtitle">Dedicated Senior Wellness & mobility</span>
           <h1 className="hero-title">Empowering seniors to live active, independent lives</h1>
           <p className="hero-desc">
-            KineticAge provides specialized physiotherapy, flexibility, and fall prevention therapies 
+            KineticAge provides specialized physiotherapy, flexibility, and fall prevention therapies
             delivered by licensed medical professionals. Book a clinic or in-home consultation today.
           </p>
-          <button 
-            className="btn btn-primary btn-accent" 
+          <button
+            className="btn btn-primary btn-accent"
             onClick={() => {
               const el = document.getElementById('all-services');
               if (el) el.scrollIntoView({ behavior: 'smooth' });
@@ -88,10 +88,10 @@ const Home = () => {
           </button>
         </div>
         <div className="hero-image-container">
-          <img 
-            className="hero-img" 
-            src="https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&q=80&w=400" 
-            alt="Smiling physiotherapist assisting a senior woman with light weights" 
+          <img
+            className="hero-img"
+            src="https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&q=80&w=400"
+            alt="Smiling physiotherapist assisting a senior woman with light weights"
           />
         </div>
       </header>
@@ -100,9 +100,9 @@ const Home = () => {
       <form onSubmit={handleSearchSubmit} className="search-container" aria-label="Search wellness services">
         <div className="search-input-wrapper">
           <Search size={22} className="search-icon" style={{ color: 'var(--color-primary)' }} />
-          <input 
-            type="text" 
-            className="search-input" 
+          <input
+            type="text"
+            className="search-input"
             placeholder="Search wellness services (e.g. Yoga, Physiotherapy)..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
@@ -116,7 +116,7 @@ const Home = () => {
         <h2 id="categories-heading" className="category-title">Browse Wellness Categories</h2>
         <div className="category-grid">
           {categories.map((cat) => (
-            <button 
+            <button
               key={cat.name}
               className={`category-card ${selectedCategory === cat.name ? 'active' : ''}`}
               onClick={() => setSelectedCategory(cat.name)}

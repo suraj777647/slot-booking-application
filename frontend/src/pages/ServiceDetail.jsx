@@ -45,7 +45,7 @@ const ServiceDetail = () => {
   useEffect(() => {
     const fetchService = async () => {
       try {
-        const response = await fetch(`http://localhost:5000/api/services/${id}`);
+        const response = await fetch(`https://slot-booking-aplication.onrender.com/api/services/${id}`);
         if (!response.ok) {
           throw new Error('Service not found or failed to fetch details');
         }
@@ -66,7 +66,7 @@ const ServiceDetail = () => {
       setSlotsLoading(true);
       setBookingError(null);
       try {
-        const response = await fetch(`http://localhost:5000/api/slots?serviceId=${id}&date=${selectedDate}`);
+        const response = await fetch(`https://slot-booking-aplication.onrender.com/api/slots?serviceId=${id}&date=${selectedDate}`);
         if (!response.ok) {
           throw new Error('Failed to load slots');
         }
@@ -88,7 +88,7 @@ const ServiceDetail = () => {
 
   const handleSlotClick = (slot) => {
     if (slot.status === 'booked') return;
-    
+
     // Check if slot is temporarily locked by another user (not expired)
     if (slot.status === 'locked') {
       const now = new Date();
@@ -146,9 +146,9 @@ const ServiceDetail = () => {
 
   return (
     <div className="container" style={{ padding: '40px 0' }}>
-      <button 
-        onClick={() => navigate('/')} 
-        className="btn btn-secondary" 
+      <button
+        onClick={() => navigate('/')}
+        className="btn btn-secondary"
         style={{ padding: '8px 16px', minHeight: '36px', fontSize: '14px', marginBottom: '24px' }}
         aria-label="Back to Services"
       >
@@ -160,13 +160,13 @@ const ServiceDetail = () => {
         {/* Service details Column */}
         <div>
           <img className="service-detail-img" src={service.imageUrl} alt={service.title} />
-          
+
           <div className="detail-info-card">
             <span className="booking-status-tag confirmed" style={{ marginBottom: '12px' }}>
               {service.category}
             </span>
             <h1 className="detail-title">{service.title}</h1>
-            
+
             <div className="detail-meta-grid">
               <div className="detail-meta-box">
                 <div className="detail-meta-label">Duration</div>
@@ -205,12 +205,12 @@ const ServiceDetail = () => {
             <h2 style={{ fontSize: '20px', marginBottom: '16px', color: 'var(--color-primary)' }}>
               1. Choose Date & Time
             </h2>
-            
+
             {/* Date Picker Grid */}
             <div className="form-group" style={{ marginBottom: '24px' }}>
               <label className="form-label" htmlFor="date-nav">Select Date</label>
               <div className="date-picker-nav" id="date-nav">
-                <button 
+                <button
                   className="toolbar-btn"
                   onClick={() => {
                     const idx = datesList.findIndex(d => formatDateValue(d) === selectedDate);
@@ -222,12 +222,12 @@ const ServiceDetail = () => {
                 >
                   <ChevronLeft size={20} />
                 </button>
-                
+
                 <span className="date-display">
                   {new Date(selectedDate).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}
                 </span>
-                
-                <button 
+
+                <button
                   className="toolbar-btn"
                   onClick={() => {
                     const idx = datesList.findIndex(d => formatDateValue(d) === selectedDate);
@@ -250,10 +250,10 @@ const ServiceDetail = () => {
                     <button
                       key={val}
                       className={`toolbar-btn ${isSelected ? 'active' : ''}`}
-                      style={{ 
-                        flexShrink: 0, 
-                        flexDirection: 'column', 
-                        padding: '10px 14px', 
+                      style={{
+                        flexShrink: 0,
+                        flexDirection: 'column',
+                        padding: '10px 14px',
                         borderRadius: '12px',
                         border: '1px solid var(--border-color)',
                         minHeight: '60px'
@@ -276,7 +276,7 @@ const ServiceDetail = () => {
             {/* Slots Grid */}
             <div className="form-group">
               <label className="form-label">Available Time Slots</label>
-              
+
               {slotsLoading ? (
                 <div style={{ textAlign: 'center', padding: '24px', color: 'var(--text-secondary)' }}>
                   Loading sessions...
@@ -292,7 +292,7 @@ const ServiceDetail = () => {
                     const isLocked = slot.status === 'locked' && new Date(slot.lockedUntil) > now;
                     const isBooked = slot.status === 'booked';
                     const isLockedByMe = isLocked && slot.lockedBy === (user ? user.id : null);
-                    
+
                     let displayStatus = 'Available';
                     let isDisabled = false;
                     let displayClass = '';
@@ -324,9 +324,8 @@ const ServiceDetail = () => {
                         aria-pressed={isCurrentlySelected}
                       >
                         <span>{slot.timeSlot}</span>
-                        <span className={`slot-status-badge ${
-                          isBooked ? 'booked' : isLocked ? 'locked' : 'available'
-                        }`}>
+                        <span className={`slot-status-badge ${isBooked ? 'booked' : isLocked ? 'locked' : 'available'
+                          }`}>
                           {displayStatus}
                         </span>
                       </div>
@@ -343,15 +342,15 @@ const ServiceDetail = () => {
               </div>
             )}
 
-            <button 
-              onClick={handleProceedToCheckout} 
+            <button
+              onClick={handleProceedToCheckout}
               className={`btn btn-primary btn-accent`}
               style={{ width: '100%', marginTop: '12px' }}
               disabled={!selectedSlot || slotsLoading}
             >
               <span>{user ? 'Proceed to Checkout' : 'Sign in to Book'}</span>
             </button>
-            
+
             <p style={{ fontSize: '11px', textAlign: 'center', color: 'var(--text-muted)', marginTop: '12px' }}>
               Selecting a slot holds it for 10 minutes while you complete your checkout details.
             </p>
